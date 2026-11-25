@@ -1,8 +1,8 @@
 import type { JobListing, RemotiveResponse, WorkMode } from '../types'
+// Di-bundle ke JS (bukan fetch dari public/) supaya fallback tetap jalan saat offline.
+import fallbackJobs from '../data/magang-fallback.json'
 
 export const REMOTIVE_URL = 'https://remotive.com/api/remote-jobs?category=software-dev&limit=30'
-/** Ikut base path Vite, supaya tetap jalan saat di-deploy ke subpath (GitHub Pages). */
-export const FALLBACK_URL = `${import.meta.env.BASE_URL}magang-fallback.json`
 
 export type JobSource = 'remote' | 'local'
 
@@ -41,14 +41,14 @@ export function fetchRemoteJobs(signal?: AbortSignal): Promise<JobListing[]> {
   return fetchJobsFrom(REMOTIVE_URL, signal)
 }
 
-/** Lowongan dari public/magang-fallback.json (lokal). */
-export function fetchLocalJobs(signal?: AbortSignal): Promise<JobListing[]> {
-  return fetchJobsFrom(FALLBACK_URL, signal)
+/** Lowongan dari src/data/magang-fallback.json (ter-bundle, tanpa jaringan). */
+export function fetchLocalJobs(): Promise<JobListing[]> {
+  return Promise.resolve().then(() => normalizeJobs(fallbackJobs))
 }
 
 /** Ambil lowongan sesuai sumber yang dipilih. */
 export function fetchJobs(source: JobSource, signal?: AbortSignal): Promise<JobListing[]> {
-  return source === 'remote' ? fetchRemoteJobs(signal) : fetchLocalJobs(signal)
+  return source === 'remote' ? fetchRemoteJobs(signal) : fetchLocalJobs()
 }
 
 /** Required skill sebuah lowongan = field `tags`. */

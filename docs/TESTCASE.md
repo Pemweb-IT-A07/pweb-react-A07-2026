@@ -35,7 +35,7 @@ Tambahan: `npx tsc --noEmit`, `npm run build`, dan `npm run lint` lolos; tidak a
 - Loading tampil, lalu muncul state Error: *"Gagal memuat lowongan — Tidak bisa terhubung ke server. Periksa koneksi internet kamu."* dengan tombol **Coba lagi** dan **Pakai fallback lokal**.
 - Fallback memuat 15 lowongan dari `magang-fallback.json`.
 
-> Catatan: offline disimulasikan dengan membuat request ke `remotive.com` gagal (`TypeError: Failed to fetch`), sama seperti saat jaringan putus. Mode *Offline* DevTools juga memblokir request ke dev server lokal, jadi fallback paling baik dicoba setelah koneksi kembali atau saat hanya API eksternal yang gagal.
+> Catatan: `magang-fallback.json` ter-bundle ke JS aplikasi, jadi fallback tetap jalan dalam mode *Offline* DevTools.
 
 | Remotive | Loading | Error offline | Fallback lokal |
 |---|---|---|---|

@@ -71,7 +71,7 @@ export interface StatusTransitionPayload {
   workMode?: WorkMode
 }
 
-/** 1 item lowongan, format Remotive API & public/magang-fallback.json */
+/** 1 item lowongan, format Remotive API & src/data/magang-fallback.json */
 export interface JobListing {
   id: number
   title: string

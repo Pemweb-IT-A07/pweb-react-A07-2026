@@ -30,9 +30,8 @@ Setiap push ke `main` otomatis di-build dan di-deploy ke GitHub Pages lewat `.gi
 ## Struktur folder
 
 ```
-public/
-  magang-fallback.json   15 lowongan magang tech Indonesia (format Remotive)
 src/
+  data/magang-fallback.json  15 lowongan magang tech Indonesia (format Remotive), ter-bundle agar jalan offline
   components/            komponen UI (Navbar, JobExplorer, PipelineView, ApplicationDetailModal, ...)
   hooks/                 custom hooks: useLocalStorage, useDebounce, useJobs, useNow, useTheme, useSlashFocus
   services/jobService.ts Remotive API + fallback lokal
