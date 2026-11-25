@@ -92,7 +92,7 @@ export function ApplicationDetailModal({
       )}
       {tab === 'checklist' && <ChecklistPanel application={application} onUpdate={onUpdate} />}
       {tab === 'log' && <ActivityLogPanel application={application} onUpdate={onUpdate} />}
-      {tab === 'prep' && <InterviewPrepTimer />}
+      {tab === 'prep' && <InterviewPrepTimer storageKey={application.id} />}
     </Modal>
   )
 }

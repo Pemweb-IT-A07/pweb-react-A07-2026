@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Pause, Play, RotateCcw, SkipForward } from 'lucide-react'
+import { useLocalStorage } from '../hooks/useLocalStorage'
 
 const PREP_DURATION_SECONDS = 120
 
@@ -19,11 +20,16 @@ function formatTimer(totalSeconds: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
 }
 
-/** Latihan interview: countdown 02:00 per soal. */
-export function InterviewPrepTimer() {
-  const [index, setIndex] = useState(0)
-  const [secondsLeft, setSecondsLeft] = useState(PREP_DURATION_SECONDS)
-  const [isRunning, setIsRunning] = useState(false)
+interface InterviewPrepTimerProps {
+  /** Pembeda penyimpanan antar lamaran, biasanya application.id */
+  storageKey: string
+}
+
+/** Latihan interview: countdown 02:00 per soal. State bertahan saat modal ditutup. */
+export function InterviewPrepTimer({ storageKey }: InterviewPrepTimerProps) {
+  const [index, setIndex] = useLocalStorage(`prep:${storageKey}:index`, 0)
+  const [secondsLeft, setSecondsLeft] = useLocalStorage(`prep:${storageKey}:seconds`, PREP_DURATION_SECONDS)
+  const [isRunning, setIsRunning] = useLocalStorage(`prep:${storageKey}:running`, false)
 
   // Derived: timer benar-benar jalan hanya jika di-start DAN waktu masih ada
   const isTicking = isRunning && secondsLeft > 0
